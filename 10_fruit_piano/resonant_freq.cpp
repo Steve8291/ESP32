@@ -6,21 +6,19 @@
   - You can listen for the loudest tone (resonant frequency)
 */
 
-int startFreq = 500;   // Starting frequency in Hz
-int endFreq = 5000;    // Ending frequency in Hz
-int stepFreq = 100;    // Frequency step in Hz
+int startFreq = 500;      // Starting frequency in Hz
+int endFreq = 5000;       // Ending frequency in Hz
+int stepFreq = 100;       // Frequency step in Hz
 
-int BUZZER_PIN = 25;   // GPIO pin connected to buzzer
-int LEDC_CHANNEL = 0;    // PWM channel (0–15 available)
-int LEDC_RES     = 8;    // Resolution in bits (8 = 256 steps)
+int BUZZER_PIN = 25;      // GPIO pin connected to buzzer
+int LEDC_RES = 8;         // Resolution in bits (8 = 256 steps)
 int LEDC_BASEFREQ = 2000; // Base frequency for PWM setup
 
 void setup() {
   Serial.begin(115200);
 
-  // Attach buzzer pin to LEDC channel with base frequency and resolution
-  ledcSetup(LEDC_CHANNEL, LEDC_BASEFREQ, LEDC_RES);
-  ledcAttachPin(BUZZER_PIN, LEDC_CHANNEL);
+  // Attach buzzer pin with base frequency and resolution
+  ledcAttach(BUZZER_PIN, LEDC_BASEFREQ, LEDC_RES);
 }
 
 void loop() {
@@ -31,13 +29,13 @@ void loop() {
     Serial.println(" Hz");
 
     // Play tone at current frequency
-    ledcWriteTone(LEDC_CHANNEL, freq);
+    ledcWriteTone(BUZZER_PIN, freq);
 
     delay(500); // Hold tone for half a second
   }
 
-  // Stop tone after sweep
-  ledcWriteTone(LEDC_CHANNEL, 0);
+  // Stop tone after sweep using the pin
+  ledcWriteTone(BUZZER_PIN, 0);
   Serial.println("Sweep complete. Listen for the loudest tone!");
   delay(3000); // Pause before repeating
 }

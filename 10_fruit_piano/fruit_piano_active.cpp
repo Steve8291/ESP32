@@ -1,16 +1,15 @@
 #include <Arduino.h>
 #include "pitches.h"
 
-// Uses Active Buzzer connected to BUZZER_PIN
+// Uses Passive Buzzer connected to BUZZER_PIN
 // https://www.espboards.dev/blog/buzzer-with-esp32-s3/
 
 const int BUZZER_PIN = 25; // the buzzer pin
 const int TOUCH_PINS[] = { 4, 15, 13, 12, 14, 27, 33, 32 };
 
-// PWM Settings (for ESP32)
-const int PWM_CHANNEL = 0; // Use Channel 0
+// PWM Settings (for ESP32 Core 3.x)
 // Matching pwm frequency to resonant frequency increases loudness
-const int PWM_FREQ = 2048; // CYT1008 resonant frequency is 2kHz - 4kHz
+const int PWM_FREQ = 2048;    // CYT1008 resonant frequency is 2kHz - 4kHz
 const int PWM_RESOLUTION = 8; // 8-bit resolution (0-255)
 
 // Define the musical notes
@@ -22,14 +21,8 @@ int threshold = 30;
 void setup() {
   Serial.begin(115200);
 
-    // Set the touch pins as inputs
-  for (int i = 0; i < 8; i++) {
-    pinMode(TOUCH_PINS[i], INPUT);
-  }
-
-  // Configure LEDC for buzzer
-  ledcSetup(PWM_CHANNEL, PWM_FREQ, PWM_RESOLUTION);
-  ledcAttachPin(BUZZER_PIN, PWM_CHANNEL);
+  // Configure LEDC for buzzer (auto-assigns channel)
+  ledcAttach(BUZZER_PIN, PWM_FREQ, PWM_RESOLUTION);
 }
 
 void loop() {
@@ -50,7 +43,7 @@ void loop() {
         // Wait until the touch is released
         delay(10);
       }
-      ledcWriteTone(BUZZER_PIN, 0); // Stop the tone after duration 
+      ledcWriteTone(BUZZER_PIN, 0); // Stop the tone after release
     }
   }
 }
