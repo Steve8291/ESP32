@@ -2,7 +2,7 @@
 
 int motor1A = 13;
 int motor2A = 14;
-int enableA = 12;
+int enableA = 27;
 
 
 void setup() {
