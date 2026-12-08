@@ -4,7 +4,7 @@
 // https://www.espboards.dev/blog/buzzer-with-esp32-s3/
 // Uses Passive 5v Buzzer (CYT1008) connected to BUZZER_PIN
 const int BUZZER_PIN = 25; // the buzzer pin
-const int TOUCH_PINS[] = { 4, 15, 13, 2, 14, 27, 33, 32 };
+const int TOUCH_PINS[] = { 4, 15, 13, 12, 14, 27, 33, 32 };
 
 // PWM Settings (for ESP32 Core 3.x)
 // Matching pwm frequency to resonant frequency increases loudness
