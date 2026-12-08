@@ -4,7 +4,7 @@
 // https://www.espboards.dev/blog/buzzer-with-esp32-s3/
 // Uses Passive 5v Buzzer (CYT1008) connected to BUZZER_PIN
 const int BUZZER_PIN = 25; // the buzzer pin
-const int TOUCH_PINS[] = { 4, 15, 13, 12, 14, 27, 33, 32 };
+const int TOUCH_PINS[] = { 4, 15, 13, 2, 14, 27, 33, 32 };
 
 // PWM Settings (for ESP32 Core 3.x)
 // Matching pwm frequency to resonant frequency increases loudness
@@ -15,9 +15,11 @@ const int PWM_RESOLUTION = 8; // 8-bit resolution (0-255)
 const int TONE[] = { NOTE_C4, NOTE_D4, NOTE_E4, NOTE_F4, 
   NOTE_G4, NOTE_A4, NOTE_B4, NOTE_C5 }; 
 
+// Untouched pins should read ~60-80, touched pins should read ~10-25.
 int threshold = 30;
 
 void setup() {
+  delay(1000);
   Serial.begin(115200);
 
   // Configure LEDC for buzzer (auto-assigns channel)

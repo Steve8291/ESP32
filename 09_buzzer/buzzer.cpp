@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-const int buzzerPin = 14; // the buzzer pin
+const int buzzerPin = 14; // the buzzer pin (passive buzzer)
 
 void setup()
 {
